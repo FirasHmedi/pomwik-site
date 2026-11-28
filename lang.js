@@ -4,9 +4,11 @@
 // Deux façons de traduire une page :
 //  - les deux textes dans la page : <html data-show="fr"> et des éléments data-lang="fr" / data-lang="en"
 //    (le CSS cache l'autre langue) ;
-//  - deux pages séparées : <html data-alt="/en/">. Pas de redirection automatique (Google la déconseille) :
+//  - deux pages séparées : <html data-alt="/fr/">. Pas de redirection automatique (Google la déconseille) :
 //    si le visiteur préfère l'autre langue, un bandeau en haut de page propose le lien vers l'autre page.
-// Langue préférée : ?lang=, puis choix mémorisé (pomwik-lang), puis navigateur.
+// Le site est en anglais par défaut (racine), le français est sous /fr/.
+// Pages bilingues : ?lang=, puis choix mémorisé (pomwik-lang), sinon anglais.
+// Bandeau des pages séparées : ?lang=, puis choix mémorisé, puis langue du navigateur.
 // Robots : langue par défaut de la page (data-default, "fr" sinon), jamais de bandeau.
 (function () {
   'use strict';
@@ -22,18 +24,20 @@
   if (param !== 'fr' && param !== 'en') param = null;
   // Langue demandée dans l'adresse : mémorisée, pour la suite de la visite.
   if (param) store(param);
-  var lang = param;
-  if (lang !== 'fr' && lang !== 'en') lang = stored();
-  if (lang !== 'fr' && lang !== 'en') {
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || pageDefault;
-    lang = isBot ? pageDefault : (/^fr\b/i.test(nav) ? 'fr' : 'en');
-  }
+  var chosen = param;
+  if (chosen !== 'fr' && chosen !== 'en') chosen = stored();
+  if (chosen !== 'fr' && chosen !== 'en') chosen = null;
+  // Langue affichée (pages bilingues) : le choix du visiteur, sinon l'anglais (langue par défaut du site).
+  var lang = chosen || (isBot ? pageDefault : 'en');
+  // Langue proposée par le bandeau (pages séparées) : le choix du visiteur, sinon celle du navigateur.
+  var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+  var wanted = chosen || (/^fr\b/i.test(nav) ? 'fr' : 'en');
 
   // Pages séparées : bandeau qui propose l'autre page si le visiteur préfère l'autre langue.
   var alt = root.getAttribute('data-alt');
   if (alt) {
-    if (lang !== root.lang && !isBot) {
-      document.addEventListener('DOMContentLoaded', function () { banner(alt, lang); });
+    if (wanted !== root.lang && !isBot) {
+      document.addEventListener('DOMContentLoaded', function () { banner(alt, wanted); });
     }
   }
 

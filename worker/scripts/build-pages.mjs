@@ -10,7 +10,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const SITE = 'https://pomwik.com';
 const SCRIPT_TAG = '<script src="/contact.js"></script>';
 const PAGES = {
-  '/contact/': 'contact/index.html',
+  '/contact/': 'fr/contact/index.html',
   '/tests/contact-panne/': 'tests/contact-panne/index.html',
 };
 
@@ -26,7 +26,7 @@ function render(file) {
 }
 
 const output = [
-  '// Generated from contact/index.html, tests/contact-panne/index.html and contact.js.',
+  '// Generated from fr/contact/index.html, tests/contact-panne/index.html and contact.js.',
   '// Serves the same pages on api.pomwik.com (noindex) so the contact flow can be tested with a Worker deploy alone.',
   'export const PAGES = {',
   Object.entries(PAGES).map(([path, file]) => `${JSON.stringify(path)}: ${JSON.stringify(render(file))}`).join(',\n'),
