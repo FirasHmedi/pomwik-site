@@ -108,6 +108,8 @@ for (const page of PAGES) {
   if (!noindex && page !== '404.html' && desc.length < 50) errors.push(`${page}: meta description missing or shorter than 50 characters`);
   if (desc.length > 200) errors.push(`${page}: meta description longer than 200 characters`);
   if (page !== '404.html' && !/<link rel="canonical" href="https:\/\/pomwik\.com\//.test(html)) errors.push(`${page}: canonical missing`);
+  if (/hreflang="(fr|en)" href=/.test(html) && /<link rel="alternate" hreflang/.test(html) && !/<link rel="alternate" hreflang="x-default"/.test(html)) errors.push(`${page}: hreflang alternates without x-default`);
+  if (!noindex && page !== '404.html' && !/<meta property="og:title"/.test(html)) errors.push(`${page}: og:title missing`);
   if (!html.includes('static.cloudflareinsights.com/beacon.min.js')) errors.push(`${page}: Cloudflare Web Analytics snippet missing`);
 }
 
