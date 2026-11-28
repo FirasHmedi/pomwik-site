@@ -1,8 +1,10 @@
 // Site checks run by the CI (no network, no dependency):
 //  - every JSON-LD block of the public pages parses;
 //  - the FAQPage JSON-LD of the home pages matches the visible FAQ (<details> in <div class="faq">);
-//  - /tarifs/ and /en/pricing/ declare the same prices in their JSON-LD;
-//  - internal links and assets exist, hreflang alternates link back.
+//  - /fr/tarifs/ and /en/pricing/ declare the same prices in their JSON-LD;
+//  - internal links and assets exist, hreflang alternates link back;
+//  - unique titles, meta descriptions, canonical and analytics on every public page;
+//  - sitemap.xml lists exactly the indexable public pages; redirect pages are noindex and point to real pages.
 // Usage: node scripts/check-site.mjs
 import { readFileSync } from 'node:fs';
 
@@ -91,6 +93,55 @@ for (const page of PAGES) {
     if (english) errors.push(`${page}: English page links to the French page ${href}`);
     else if (!/data-href-en="/.test(tag)) errors.push(`${page}: link ${href} needs data-href-en (English address)`);
   }
+}
+
+// SEO basics on every public page: unique <title>, meta description, canonical, Cloudflare Web Analytics.
+const titles = new Map();
+for (const page of PAGES) {
+  const html = read(page);
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
+  if (!title) errors.push(`${page}: <title> missing`);
+  else if (titles.has(title)) errors.push(`${page}: same <title> as ${titles.get(title)}`);
+  else titles.set(title, page);
+  const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? '';
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+  if (!noindex && page !== '404.html' && desc.length < 50) errors.push(`${page}: meta description missing or shorter than 50 characters`);
+  if (desc.length > 200) errors.push(`${page}: meta description longer than 200 characters`);
+  if (page !== '404.html' && !/<link rel="canonical" href="https:\/\/pomwik\.com\//.test(html)) errors.push(`${page}: canonical missing`);
+  if (!html.includes('static.cloudflareinsights.com/beacon.min.js')) errors.push(`${page}: Cloudflare Web Analytics snippet missing`);
+}
+
+// Sitemap: every URL is a public page (in PAGES), indexable, and declares itself as canonical.
+const sitemap = read('sitemap.xml');
+const listed = [...sitemap.matchAll(/<loc>https:\/\/pomwik\.com\/([^<]*)<\/loc>/g)].map((m) => m[1]);
+for (const path of listed) {
+  const file = path === '' || path.endsWith('/') ? path + 'index.html' : path;
+  if (!PAGES.includes(file)) { errors.push(`sitemap.xml: ${path || '/'} is not in PAGES`); continue; }
+  const html = read(file);
+  if (/<meta name="robots" content="[^"]*noindex/.test(html)) errors.push(`sitemap.xml: ${path || '/'} is noindex`);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== `https://pomwik.com/${path}`) errors.push(`sitemap.xml: ${path || '/'} has canonical ${canonical}`);
+}
+// Public pages that should be indexed are in the sitemap (404 and CGV are noindex).
+for (const page of PAGES) {
+  if (/<meta name="robots" content="[^"]*noindex/.test(read(page))) continue;
+  const path = page.replace(/index\.html$/, '');
+  if (!listed.includes(path)) errors.push(`${page}: indexable page missing from sitemap.xml`);
+}
+
+// Redirect pages (old addresses): noindex, and the target exists.
+const { readdirSync, statSync } = await import('node:fs');
+const walk = (dir) => readdirSync(new URL(dir, root)).flatMap((name) => {
+  if (['worker', 'node_modules', '.git', 'tests', 'fonts', 'brand'].includes(name)) return [];
+  const rel = dir + name;
+  return statSync(new URL(rel, root)).isDirectory() ? walk(rel + '/') : rel.endsWith('.html') ? [rel] : [];
+});
+for (const file of walk('')) {
+  const html = read(file);
+  const target = html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/)?.[1];
+  if (!target) continue;
+  if (!/<meta name="robots" content="noindex/.test(html)) errors.push(`${file}: redirect page without noindex`);
+  if (!exists(target)) errors.push(`${file}: redirects to missing page ${target}`);
 }
 
 const prices = (page) => JSON.stringify([...read(page).matchAll(/"price": *"([0-9.]+)"/g)].map((m) => m[1]));
