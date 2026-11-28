@@ -11,6 +11,8 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const PAGES = [
   'index.html', 'en/index.html', 'tarifs/index.html', 'en/pricing/index.html', 'contact/index.html', 'en/contact/index.html',
   'mentions-legales.html', 'privacy.html', 'privacy-en.html', '404.html', 'cgv/index.html',
+  'guides/index.html', 'guides/publier-app-lovable-bolt/index.html', 'guides/app-refusee-apple/index.html', 'guides/google-play-12-testeurs/index.html',
+  'en/guides/index.html', 'en/guides/publish-lovable-bolt-app/index.html', 'en/guides/app-store-rejection/index.html', 'en/guides/google-play-12-testers/index.html',
 ];
 const errors = [];
 
@@ -77,7 +79,7 @@ for (const page of PAGES) {
 // English visitors stay on English pages: links to the home, pricing or contact page must point to the
 // English version (EN pages), or carry data-href-en (pages with both languages, swapped by lang.js).
 // The FR/EN switch (hreflang="fr") is the only exception.
-const FR_ONLY = /^\/(tarifs\/|contact\/|privacy\.html)?(#[a-z-]+)?$/;
+const FR_ONLY = /^\/(tarifs\/|contact\/|privacy\.html|guides\/([a-z0-9-]+\/)?)?(#[a-z-]+)?$/;
 for (const page of PAGES) {
   const html = read(page);
   const english = html.match(/<html[^>]*\blang="en"/) !== null;
