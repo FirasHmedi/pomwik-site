@@ -493,3 +493,4 @@ html[data-show="fr"] [data-lang="en"], html[data-show="en"] [data-lang="fr"] { d
 .prose .guides li { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .prose .guides a { color: var(--ink); }
 .prose .label a { color: inherit; }
+.faq-more { margin-top: 20px; }
