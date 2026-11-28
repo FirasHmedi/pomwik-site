@@ -9,10 +9,11 @@ import { readFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const PAGES = [
-  'index.html', 'en/index.html', 'tarifs/index.html', 'en/pricing/index.html', 'contact/index.html', 'en/contact/index.html',
-  'mentions-legales.html', 'privacy.html', 'privacy-en.html', '404.html', 'cgv/index.html',
-  'guides/index.html', 'guides/publier-app-lovable-bolt/index.html', 'guides/app-refusee-apple/index.html', 'guides/google-play-12-testeurs/index.html',
+  'index.html', 'en/pricing/index.html', 'en/contact/index.html',
   'en/guides/index.html', 'en/guides/publish-lovable-bolt-app/index.html', 'en/guides/app-store-rejection/index.html', 'en/guides/google-play-12-testers/index.html',
+  'fr/index.html', 'fr/tarifs/index.html', 'fr/contact/index.html',
+  'fr/guides/index.html', 'fr/guides/publier-app-lovable-bolt/index.html', 'fr/guides/app-refusee-apple/index.html', 'fr/guides/google-play-12-testeurs/index.html',
+  'mentions-legales.html', 'privacy.html', 'privacy-en.html', '404.html', 'cgv/index.html',
 ];
 const errors = [];
 
@@ -33,7 +34,7 @@ for (const page of PAGES) {
   }
 }
 
-for (const page of ['index.html', 'en/index.html']) {
+for (const page of ['index.html', 'fr/index.html']) {
   const html = read(page);
   const faq = html.match(/<div class="faq">([\s\S]*?)<\/div>/);
   const visible = faq ? [...faq[1].matchAll(/<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(([, q, a]) => [text(q), text(a)]) : [];
@@ -76,10 +77,10 @@ for (const page of PAGES) {
   }
 }
 
-// English visitors stay on English pages: links to the home, pricing or contact page must point to the
+// English visitors stay on English pages: links to French pages (/fr/…, privacy.html) must point to the
 // English version (EN pages), or carry data-href-en (pages with both languages, swapped by lang.js).
 // The FR/EN switch (hreflang="fr") is the only exception.
-const FR_ONLY = /^\/(tarifs\/|contact\/|privacy\.html|guides\/([a-z0-9-]+\/)?)?(#[a-z-]+)?$/;
+const FR_ONLY = /^\/(fr\/[a-z0-9\/-]*|privacy\.html)(#[a-z-]+)?$/;
 for (const page of PAGES) {
   const html = read(page);
   const english = html.match(/<html[^>]*\blang="en"/) !== null;
@@ -93,7 +94,7 @@ for (const page of PAGES) {
 }
 
 const prices = (page) => JSON.stringify([...read(page).matchAll(/"price": *"([0-9.]+)"/g)].map((m) => m[1]));
-if (prices('tarifs/index.html') !== prices('en/pricing/index.html')) errors.push('tarifs/ and en/pricing/: JSON-LD prices differ');
+if (prices('fr/tarifs/index.html') !== prices('en/pricing/index.html')) errors.push('fr/tarifs/ and en/pricing/: JSON-LD prices differ');
 
 if (errors.length) {
   console.error(errors.join('\n'));
