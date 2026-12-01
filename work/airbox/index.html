@@ -1,0 +1,160 @@
+<!doctype html>
+
+<html lang="en" data-alt="/fr/realisations/airbox/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airbox, Android app: case study · Pomwik</title>
+    <meta name="description" content="Airbox, an Android app of motorsport mini-games and home-screen widgets: what we changed in the code, the stack, and where the app stands." />
+    <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://pomwik.com/work/airbox/" />
+    <link rel="alternate" hreflang="fr" href="https://pomwik.com/fr/realisations/airbox/" />
+    <link rel="alternate" hreflang="en" href="https://pomwik.com/work/airbox/" />
+    <link rel="alternate" hreflang="x-default" href="https://pomwik.com/work/airbox/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pomwik" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Airbox: an Android app taken back in hand" />
+    <meta property="og:description" content="Airbox, an Android app of motorsport mini-games and home-screen widgets: what we changed in the code, the stack, and where the app stands." />
+    <meta property="og:url" content="https://pomwik.com/work/airbox/" />
+    <meta property="og:image" content="https://pomwik.com/og-app-rescue.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/accueil.css" />
+    <script src="/lang.js" defer></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Airbox",
+  "operatingSystem": "Android",
+  "applicationCategory": "GameApplication",
+  "inLanguage": "en",
+  "description": "Motorsport quiz and mini-games with home-screen widgets, in 7 languages.",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.widgis.carswidgis",
+  "softwareVersion": "3.0.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Pomwik",
+    "url": "https://pomwik.com/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pomwik",
+      "item": "https://pomwik.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Work",
+      "item": "https://pomwik.com/#work"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Airbox",
+      "item": "https://pomwik.com/work/airbox/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav wrap">
+      <a class="brand" href="/" aria-label="Pomwik">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>Pomwik</span>
+      </a>
+      <nav aria-label="Menu">
+        <a class="nav-link" href="/#methode">How it works</a>
+        <a class="nav-link nav-keep" href="/en/pricing/">Pricing</a>
+        <a class="nav-link" href="/#questions">Questions</a>
+        <a class="lang-switch" href="/fr/realisations/airbox/?lang=fr" data-lang-switch="" lang="fr" hreflang="fr" aria-label="FR, lire cette page en français">FR</a>
+        <a class="btn btn-small" href="/en/contact/">Free app check</a>
+      </nav>
+    </header>
+    <main id="main" class="prose wrap">
+      <p class="label"><a href="/#work">Work</a> · Android app</p>
+      <h1>Airbox: an Android app taken back in hand</h1>
+      <p class="lede">Motorsport quiz and mini-games, with home-screen widgets, in 7 languages. Our own app, published on Google Play.</p>
+      <figure class="case-shot">
+        <img src="/img/airbox-pitstop.webp" alt="Airbox on Android: the Pit stop game screen, with your best time and the best time of all players." width="400" height="889" />
+        <figcaption class="label">Screenshot from the Google Play listing</figcaption>
+      </figure>
+      <h2>Context</h2>
+      <p>Airbox gathers 11 short games (quiz, reaction start, pit stop, guess the driver…), a race calendar and 9 widgets for the Android home screen. The app is translated into 7 languages: English, French, Spanish, Portuguese, Turkish, Indonesian and Arabic.</p>
+      <p>The code had not changed since April 2026. It still ran on React Native 0.81, the passwords of the signing key were stored in the code, and nothing checked a change before it was built.</p>
+      <h2>Stack</h2>
+      <ul>
+        <li>React Native 0.88 (New Architecture), TypeScript.</li>
+        <li>Native Kotlin code for the home-screen widgets.</li>
+        <li>Firebase: database, analytics, crash reports, notifications.</li>
+        <li>Google AdMob ads and a Google Play purchase that removes them.</li>
+        <li>Android target: API 36.</li>
+      </ul>
+      <h2>What we did</h2>
+      <p>Work done on the code from 27 to 29 November 2026:</p>
+      <ul>
+        <li>Upgrade from React Native 0.81.4 to 0.88.1.</li>
+        <li>Signing key passwords moved out of the code.</li>
+        <li>Firebase database rules closed, without breaking the app.</li>
+        <li>Automatic checks on every change: types, lint and tests, plus an Android build when native code changes.</li>
+        <li>Missing translations added in Spanish, Indonesian, Portuguese and Turkish; the Widgets screen showed raw keys.</li>
+        <li>Debug messages removed from the published version, unused code removed (lint warnings from 111 to 59).</li>
+        <li>Purchase functions that listed every purchase removed.</li>
+      </ul>
+      <h2>Where it stands</h2>
+      <ul>
+        <li>Google Play: published, more than 1,000 downloads (figure shown on the Google Play listing).</li>
+        <li>App Store: iOS version not available yet.</li>
+      </ul>
+      <h2>Links</h2>
+      <p><a class="link" href="https://play.google.com/store/apps/details?id=com.widgis.carswidgis">Airbox on Google Play</a> · <a class="link" href="/privacy/airbox/">Airbox privacy policy</a></p>
+      <h2>Your app next?</h2>
+      <p>Is your app stuck, or has nobody touched it for months? Describe it in a few lines, we reply within 12 hours.</p>
+      <p><a class="btn arrow" href="/en/contact/">Free app check</a></p>
+    </main>
+    <footer class="footer wrap">
+      <div>
+        <a class="brand" href="/" aria-label="Pomwik"><img src="/favicon.svg" alt="" width="26" height="26" /><span>Pomwik</span></a>
+        <p>Mobile apps and app store publishing. Based in Nice, France.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/en/pricing/">Pricing</a></li>
+          <li><a href="/en/contact/">Free app check</a></li>
+          <li><a href="/#questions">Questions</a></li>
+          <li><a href="/en/guides/">Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@pomwik.com">hello@pomwik.com</a></li>
+          <li><a href="/mentions-legales.html">Legal notice</a></li>
+          <li><a href="/cgv/" hreflang="fr">Terms (FR)</a></li>
+          <li><a href="/privacy-en.html">Privacy</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Pomwik</p>
+    </footer>
+    <!-- Cloudflare Web Analytics : mesure d’audience sans cookie -->
+    <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "57482883c161487785a4a5d64ed3a96f"}'></script>
+  </body>
+</html>

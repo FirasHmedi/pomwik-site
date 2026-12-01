@@ -1,0 +1,160 @@
+<!doctype html>
+
+<html lang="fr" data-alt="/work/airbox/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airbox, app Android : étude de cas · Pomwik</title>
+    <meta name="description" content="Airbox, une app Android de mini-jeux sur le sport automobile avec widgets d’écran d’accueil : ce qui a été fait dans le code, la technique et où en est l’app." />
+    <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://pomwik.com/fr/realisations/airbox/" />
+    <link rel="alternate" hreflang="fr" href="https://pomwik.com/fr/realisations/airbox/" />
+    <link rel="alternate" hreflang="en" href="https://pomwik.com/work/airbox/" />
+    <link rel="alternate" hreflang="x-default" href="https://pomwik.com/work/airbox/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pomwik" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Airbox : une app Android reprise en main" />
+    <meta property="og:description" content="Airbox, une app Android de mini-jeux sur le sport automobile avec widgets d’écran d’accueil : ce qui a été fait dans le code, la technique et où en est l’app." />
+    <meta property="og:url" content="https://pomwik.com/fr/realisations/airbox/" />
+    <meta property="og:image" content="https://pomwik.com/og-app-rescue.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/accueil.css" />
+    <script src="/lang.js" defer></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Airbox",
+  "operatingSystem": "Android",
+  "applicationCategory": "GameApplication",
+  "inLanguage": "fr",
+  "description": "Quiz et mini-jeux sur le sport automobile avec widgets d’écran d’accueil, en 7 langues.",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.widgis.carswidgis",
+  "softwareVersion": "3.0.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Pomwik",
+    "url": "https://pomwik.com/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pomwik",
+      "item": "https://pomwik.com/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Réalisations",
+      "item": "https://pomwik.com/fr/#realisations"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Airbox",
+      "item": "https://pomwik.com/fr/realisations/airbox/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="nav wrap">
+      <a class="brand" href="/fr/" aria-label="Pomwik">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>Pomwik</span>
+      </a>
+      <nav aria-label="Menu">
+        <a class="nav-link" href="/fr/#methode">Méthode</a>
+        <a class="nav-link nav-keep" href="/fr/tarifs/">Tarifs</a>
+        <a class="nav-link" href="/fr/#questions">Questions</a>
+        <a class="lang-switch" href="/work/airbox/?lang=en" data-lang-switch="" lang="en" hreflang="en" aria-label="EN, read this page in English">EN</a>
+        <a class="btn btn-small" href="/fr/contact/">Pré-diagnostic<span class="wide">&nbsp;gratuit</span></a>
+      </nav>
+    </header>
+    <main id="main" class="prose wrap">
+      <p class="label"><a href="/fr/#realisations">Réalisations</a> · App Android</p>
+      <h1>Airbox : une app Android reprise en main</h1>
+      <p class="lede">Quiz et mini-jeux sur le sport automobile, avec des widgets pour l’écran d’accueil, en 7 langues. Notre propre app, publiée sur Google Play.</p>
+      <figure class="case-shot">
+        <img src="/img/airbox-pitstop.webp" alt="Airbox sur Android : l’écran du jeu Pit stop, avec votre meilleur temps et le meilleur temps de tous les joueurs." width="400" height="889" />
+        <figcaption class="label">Capture de la fiche Google Play</figcaption>
+      </figure>
+      <h2>Contexte</h2>
+      <p>Airbox réunit 11 jeux courts (quiz, départ au feu, arrêt au stand, deviner le pilote…), un calendrier des courses et 9 widgets pour l’écran d’accueil Android. L’app est traduite en 7 langues : anglais, français, espagnol, portugais, turc, indonésien et arabe.</p>
+      <p>Le code n’avait pas bougé depuis avril 2026. Il tournait encore sur React Native 0.81, les mots de passe de la clé de signature étaient écrits dans le code, et rien ne vérifiait une modification avant la compilation.</p>
+      <h2>Technique</h2>
+      <ul>
+        <li>React Native 0.88 (nouvelle architecture), TypeScript.</li>
+        <li>Code natif Kotlin pour les widgets de l’écran d’accueil.</li>
+        <li>Firebase : base de données, statistiques, rapports de plantage, notifications.</li>
+        <li>Publicités Google AdMob et un achat Google Play qui les retire.</li>
+        <li>Cible Android : API 36.</li>
+      </ul>
+      <h2>Ce qui a été fait</h2>
+      <p>Travail sur le code du 27 au 29 novembre 2026 :</p>
+      <ul>
+        <li>Passage de React Native 0.81.4 à 0.88.1.</li>
+        <li>Mots de passe de la clé de signature sortis du code.</li>
+        <li>Règles de la base Firebase fermées, sans casser l’app.</li>
+        <li>Contrôles automatiques à chaque modification : types, lint et tests, plus une compilation Android quand le code natif change.</li>
+        <li>Traductions manquantes ajoutées en espagnol, indonésien, portugais et turc ; l’écran Widgets affichait des clés brutes.</li>
+        <li>Messages de débogage retirés de la version publiée, code inutilisé supprimé (avertissements lint de 111 à 59).</li>
+        <li>Fonctions d’achat qui listaient tous les achats supprimées.</li>
+      </ul>
+      <h2>Où en est l’app</h2>
+      <ul>
+        <li>Google Play : publiée, plus de 1 000 téléchargements (chiffre affiché sur la fiche Google Play).</li>
+        <li>App Store : version iOS pas encore disponible.</li>
+      </ul>
+      <h2>Liens</h2>
+      <p><a class="link" href="https://play.google.com/store/apps/details?id=com.widgis.carswidgis&amp;hl=fr">Airbox sur Google Play</a> · <a class="link" href="/fr/confidentialite/airbox/">Politique de confidentialité d’Airbox</a></p>
+      <h2>Et votre app ?</h2>
+      <p>Votre app est bloquée, ou plus personne n’y touche depuis des mois ? Décrivez-la en quelques lignes, nous répondons sous 12 heures.</p>
+      <p><a class="btn arrow" href="/fr/contact/">Pré-diagnostic gratuit</a></p>
+    </main>
+    <footer class="footer wrap">
+      <div>
+        <a class="brand" href="/fr/" aria-label="Pomwik"><img src="/favicon.svg" alt="" width="26" height="26" /><span>Pomwik</span></a>
+        <p>Apps mobiles et publication sur les stores. Basé à Nice, France.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/fr/tarifs/">Tarifs</a></li>
+          <li><a href="/fr/contact/">Pré-diagnostic gratuit</a></li>
+          <li><a href="/fr/#questions">Questions</a></li>
+          <li><a href="/fr/guides/">Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@pomwik.com">hello@pomwik.com</a></li>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/cgv/">CGV</a></li>
+          <li><a href="/privacy.html">Confidentialité</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Pomwik</p>
+    </footer>
+    <!-- Cloudflare Web Analytics : mesure d’audience sans cookie -->
+    <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "57482883c161487785a4a5d64ed3a96f"}'></script>
+  </body>
+</html>

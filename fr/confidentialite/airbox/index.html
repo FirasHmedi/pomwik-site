@@ -1,0 +1,142 @@
+<!doctype html>
+
+<html lang="fr" data-alt="/privacy/airbox/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Politique de confidentialité d’Airbox · Pomwik</title>
+    <meta name="description" content="Politique de confidentialité de l’app Android Airbox : données collectées, pourquoi, services qui les reçoivent (Firebase, AdMob, Google Play) et suppression." />
+    <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://pomwik.com/fr/confidentialite/airbox/" />
+    <link rel="alternate" hreflang="fr" href="https://pomwik.com/fr/confidentialite/airbox/" />
+    <link rel="alternate" hreflang="en" href="https://pomwik.com/privacy/airbox/" />
+    <link rel="alternate" hreflang="x-default" href="https://pomwik.com/privacy/airbox/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pomwik" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Politique de confidentialité d’Airbox" />
+    <meta property="og:description" content="Politique de confidentialité de l’app Android Airbox : données collectées, pourquoi, services qui les reçoivent (Firebase, AdMob, Google Play) et suppression." />
+    <meta property="og:url" content="https://pomwik.com/fr/confidentialite/airbox/" />
+    <meta property="og:image" content="https://pomwik.com/og-app-rescue.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/accueil.css" />
+    <script src="/lang.js" defer></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pomwik",
+      "item": "https://pomwik.com/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Airbox",
+      "item": "https://pomwik.com/fr/realisations/airbox/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Confidentialité",
+      "item": "https://pomwik.com/fr/confidentialite/airbox/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="nav wrap">
+      <a class="brand" href="/fr/" aria-label="Pomwik">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>Pomwik</span>
+      </a>
+      <nav aria-label="Menu">
+        <a class="nav-link" href="/fr/#methode">Méthode</a>
+        <a class="nav-link nav-keep" href="/fr/tarifs/">Tarifs</a>
+        <a class="nav-link" href="/fr/#questions">Questions</a>
+        <a class="lang-switch" href="/privacy/airbox/?lang=en" data-lang-switch="" lang="en" hreflang="en" aria-label="EN, read this page in English">EN</a>
+        <a class="btn btn-small" href="/fr/contact/">Pré-diagnostic<span class="wide">&nbsp;gratuit</span></a>
+      </nav>
+    </header>
+    <main id="main" class="prose wrap">
+      <p class="label"><a href="/fr/realisations/airbox/">Airbox</a> · Confidentialité</p>
+      <h1>Politique de confidentialité d’Airbox</h1>
+      <p class="lede">Ce que l’app Airbox collecte, pourquoi, et qui le reçoit. Mise à jour : 1er décembre 2026.</p>
+      <h2>Qui nous sommes</h2>
+      <p>Airbox est éditée par Firas Hmedi (Pomwik), Nice, France. Pour toute question ou demande sur vos données : <a href="mailto:hello@pomwik.com">hello@pomwik.com</a>.</p>
+      <h2>En bref</h2>
+      <ul>
+        <li>Pas de compte : l’app ne demande jamais votre nom, votre e-mail ni votre numéro.</li>
+        <li>L’app n’accède pas à votre position, vos contacts, vos photos, la caméra ni le micro.</li>
+        <li>Votre profil de joueur est lié à un identifiant de votre appareil (Android ID).</li>
+        <li>L’app utilise des services Google : Firebase, publicités AdMob et achats Google Play.</li>
+      </ul>
+      <h2>Données collectées et pourquoi</h2>
+      <table>
+        <thead><tr><th scope="col">Données</th><th scope="col">Pourquoi</th><th scope="col">Où</th></tr></thead>
+        <tbody>
+          <tr><td>Android ID de votre appareil, pseudo tiré au hasard (modifiable), date de création du profil, nombre de parties jouées</td><td>Votre profil de joueur et le classement. Votre pseudo et votre nombre de parties sont visibles des autres joueurs.</td><td>Firebase Realtime Database</td></tr>
+          <tr><td>Résultats des jeux : scores, temps, réponses, avec leur date</td><td>Votre historique, vos records et les records de tous les joueurs</td><td>Firebase Realtime Database</td></tr>
+          <tr><td>Événements d’utilisation : écrans ouverts, jeux et widgets touchés, avec leur date</td><td>Savoir quels jeux et widgets sont utilisés</td><td>Google Analytics pour Firebase et Firebase Realtime Database</td></tr>
+          <tr><td>Rapports de plantage : état technique de l’app au moment du plantage, modèle de l’appareil, version d’Android</td><td>Corriger les bugs</td><td>Firebase Crashlytics</td></tr>
+          <tr><td>Jeton de notification</td><td>Envoyer des notifications générales, si vous les autorisez</td><td>Firebase Cloud Messaging</td></tr>
+          <tr><td>Identifiant publicitaire, adresse IP, informations sur l’appareil</td><td>Afficher des publicités (bannières, plein écran et vidéos récompensées). L’app demande des publicités personnalisées.</td><td>Google AdMob</td></tr>
+          <tr><td>Achat de la version Pro : jeton d’achat, produit, date, Android ID</td><td>Débloquer et restaurer la version Pro. Le paiement passe par Google Play : nous ne voyons jamais votre carte.</td><td>Google Play et Firebase Realtime Database</td></tr>
+        </tbody>
+      </table>
+      <p>Sur votre téléphone, l’app garde aussi vos réglages, votre profil et votre statut Pro (chiffré). Les calendriers et résultats des courses viennent de services publics de données sur le sport automobile (f1api.dev, openf1.org) : comme pour toute page web, ils reçoivent votre adresse IP, et rien d’autre.</p>
+      <h2>Qui reçoit les données</h2>
+      <p>Google, qui héberge la base de données (région Europe) et fournit les statistiques, les rapports de plantage, les notifications, les publicités et les paiements. Nous ne vendons pas vos données. La politique de confidentialité de Google explique ce que Google en fait : <a class="link" href="https://policies.google.com/privacy?hl=fr">policies.google.com/privacy</a>.</p>
+      <h2>Combien de temps</h2>
+      <p>Votre profil de joueur et vos résultats sont gardés tant que l’app est utilisée, et supprimés sur demande. Les statistiques, rapports de plantage et données publicitaires sont gardés par Google selon ses propres règles.</p>
+      <h2>Vos choix et vos droits</h2>
+      <ul>
+        <li>Notifications : vous pouvez les couper dans les réglages Android.</li>
+        <li>Identifiant publicitaire : vous pouvez le réinitialiser ou le supprimer dans les réglages Android (Google &gt; Annonces). La version Pro retire les publicités.</li>
+        <li>Accès, rectification, suppression : écrivez à <a href="mailto:hello@pomwik.com">hello@pomwik.com</a> en donnant votre pseudo. Réponse sous 30 jours.</li>
+        <li>Vous pouvez aussi adresser une réclamation à la CNIL.</li>
+      </ul>
+      <h2>Modifications</h2>
+      <p>Si l’app collecte d’autres données, cette page sera mise à jour avant la sortie de la nouvelle version.</p>
+    </main>
+    <footer class="footer wrap">
+      <div>
+        <a class="brand" href="/fr/" aria-label="Pomwik"><img src="/favicon.svg" alt="" width="26" height="26" /><span>Pomwik</span></a>
+        <p>Apps mobiles et publication sur les stores. Basé à Nice, France.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/fr/tarifs/">Tarifs</a></li>
+          <li><a href="/fr/contact/">Pré-diagnostic gratuit</a></li>
+          <li><a href="/fr/#questions">Questions</a></li>
+          <li><a href="/fr/guides/">Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@pomwik.com">hello@pomwik.com</a></li>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/cgv/">CGV</a></li>
+          <li><a href="/privacy.html">Confidentialité</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Pomwik</p>
+    </footer>
+    <!-- Cloudflare Web Analytics : mesure d’audience sans cookie -->
+    <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "57482883c161487785a4a5d64ed3a96f"}'></script>
+  </body>
+</html>
