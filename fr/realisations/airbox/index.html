@@ -108,23 +108,25 @@
         <li>Cible Android : API 36.</li>
       </ul>
       <h2>Ce qui a été fait</h2>
-      <p>Travail sur le code du 27 au 29 novembre 2026 :</p>
+      <p>Travail du 27 novembre au 1er décembre 2026, en 16 pull requests fusionnées :</p>
       <ul>
-        <li>Passage de React Native 0.81.4 à 0.88.1.</li>
-        <li>Mots de passe de la clé de signature sortis du code.</li>
-        <li>Règles de la base Firebase fermées, sans casser l’app.</li>
+        <li>Passage de React Native 0.81.4 à 0.88.1 et à Kotlin 2.3. Un plantage au démarrage, dû à une bibliothèque de navigation, a été trouvé sur émulateur et corrigé avant la fusion.</li>
+        <li>Mots de passe de la clé de signature sortis du code, clé d’upload Google Play réinitialisée, historique Git nettoyé.</li>
+        <li>Règles de la base de données resserrées : elle n’est plus ouverte en écriture à tous. Les règles sont testées automatiquement.</li>
         <li>Contrôles automatiques à chaque modification : types, lint et tests, plus une compilation Android quand le code natif change.</li>
         <li>Traductions manquantes ajoutées en espagnol, indonésien, portugais et turc ; l’écran Widgets affichait des clés brutes.</li>
         <li>Messages de débogage retirés de la version publiée, code inutilisé supprimé (avertissements lint de 111 à 59).</li>
         <li>Fonctions d’achat qui listaient tous les achats supprimées.</li>
+        <li>Version iOS préparée : projet iOS refait, compilation vérifiée avec Xcode 26 et le SDK iOS 26, manifeste de confidentialité ajouté.</li>
       </ul>
+      <p>L’app est restée en ligne sur Google Play pendant toute la reprise, sans changement visible pour les joueurs.</p>
       <h2>Où en est l’app</h2>
       <ul>
         <li>Google Play : publiée, plus de 1 000 téléchargements (chiffre affiché sur la fiche Google Play).</li>
-        <li>App Store : version iOS pas encore disponible.</li>
+        <li>App Store : version iOS pas encore publiée.</li>
       </ul>
       <h2>Liens</h2>
-      <p><a class="link" href="https://play.google.com/store/apps/details?id=com.widgis.carswidgis&amp;hl=fr">Airbox sur Google Play</a> · <a class="link" href="/fr/confidentialite/airbox/">Politique de confidentialité d’Airbox</a></p>
+      <p><a class="link" href="https://play.google.com/store/apps/details?id=com.widgis.carswidgis&amp;hl=fr">Airbox sur Google Play</a> · <a class="link" href="https://github.com/FirasHmedi/f1-airbox">Code source (copie publique)</a> · <a class="link" href="/fr/confidentialite/airbox/">Politique de confidentialité d’Airbox</a></p>
       <h2>Et votre app ?</h2>
       <p>Votre app est bloquée, ou plus personne n’y touche depuis des mois ? Décrivez-la en quelques lignes, nous répondons sous 12 heures.</p>
       <p><a class="btn arrow" href="/fr/contact/">Pré-diagnostic gratuit</a></p>

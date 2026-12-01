@@ -93,7 +93,7 @@
           <tr><td>Crash reports: technical state of the app at the time of the crash, device model, Android version</td><td>Fixing bugs</td><td>Firebase Crashlytics</td></tr>
           <tr><td>Notification token</td><td>Sending general notifications, if you allow them</td><td>Firebase Cloud Messaging</td></tr>
           <tr><td>Advertising ID, IP address, device information</td><td>Showing ads (banners, full-screen and rewarded ads). The app requests personalised ads.</td><td>Google AdMob</td></tr>
-          <tr><td>Purchase of the Pro version: purchase token, product, date, Android ID</td><td>Unlocking and restoring the Pro version. Payment is handled by Google Play: we never see your card details.</td><td>Google Play and Firebase Realtime Database</td></tr>
+          <tr><td>Purchase of the Pro version: purchase token, product, date, a random identifier created by the app</td><td>Unlocking and restoring the Pro version. Payment is handled by Google Play: we never see your card details.</td><td>Google Play and Firebase Realtime Database</td></tr>
         </tbody>
       </table>
       <p>On your phone, the app also keeps your settings, your profile and your Pro status (encrypted). Race calendars and results are loaded from public motorsport data services (f1api.dev, openf1.org): like any web request, they receive your IP address, and nothing else.</p>

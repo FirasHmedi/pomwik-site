@@ -108,23 +108,25 @@
         <li>Android target: API 36.</li>
       </ul>
       <h2>What we did</h2>
-      <p>Work done on the code from 27 to 29 November 2026:</p>
+      <p>Work done from 27 November to 1 December 2026, in 16 merged pull requests:</p>
       <ul>
-        <li>Upgrade from React Native 0.81.4 to 0.88.1.</li>
-        <li>Signing key passwords moved out of the code.</li>
-        <li>Firebase database rules closed, without breaking the app.</li>
+        <li>Upgrade from React Native 0.81.4 to 0.88.1 and Kotlin 2.3. A crash at startup caused by a navigation library was found on the emulator and fixed before the change was merged.</li>
+        <li>Signing key passwords moved out of the code, Google Play upload key reset, Git history cleaned.</li>
+        <li>Database rules tightened: the database is no longer open for anyone to write. The rules are tested automatically.</li>
         <li>Automatic checks on every change: types, lint and tests, plus an Android build when native code changes.</li>
         <li>Missing translations added in Spanish, Indonesian, Portuguese and Turkish; the Widgets screen showed raw keys.</li>
         <li>Debug messages removed from the published version, unused code removed (lint warnings from 111 to 59).</li>
         <li>Purchase functions that listed every purchase removed.</li>
+        <li>iOS version prepared: iOS project rebuilt, build checked with Xcode 26 and the iOS 26 SDK, privacy manifest added.</li>
       </ul>
+      <p>The app stayed online on Google Play throughout, with no visible change for players.</p>
       <h2>Where it stands</h2>
       <ul>
         <li>Google Play: published, more than 1,000 downloads (figure shown on the Google Play listing).</li>
-        <li>App Store: iOS version not available yet.</li>
+        <li>App Store: iOS version not published yet.</li>
       </ul>
       <h2>Links</h2>
-      <p><a class="link" href="https://play.google.com/store/apps/details?id=com.widgis.carswidgis">Airbox on Google Play</a> · <a class="link" href="/privacy/airbox/">Airbox privacy policy</a></p>
+      <p><a class="link" href="https://play.google.com/store/apps/details?id=com.widgis.carswidgis">Airbox on Google Play</a> · <a class="link" href="https://github.com/FirasHmedi/f1-airbox">Source code (public copy)</a> · <a class="link" href="/privacy/airbox/">Airbox privacy policy</a></p>
       <h2>Your app next?</h2>
       <p>Is your app stuck, or has nobody touched it for months? Describe it in a few lines, we reply within 12 hours.</p>
       <p><a class="btn arrow" href="/en/contact/">Free app check</a></p>
