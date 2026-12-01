@@ -494,3 +494,14 @@ html[data-show="fr"] [data-lang="en"], html[data-show="en"] [data-lang="fr"] { d
 .prose .guides a { color: var(--ink); }
 .prose .label a { color: inherit; }
 .faq-more { margin-top: 20px; }
+
+/* Réalisations (portfolio) : carte de l’accueil et capture des études de cas */
+.work-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 22px; border-top: 1px solid var(--line); }
+.work-card img, .case-shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line-strong); background: #000; }
+.work-card h3 { font-size: 1.6rem; margin-bottom: 8px; }
+.work-card p { color: var(--muted); }
+.work-card .label { margin-bottom: 10px; }
+.work-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; }
+.case-shot { max-width: 220px; margin: 32px 0 8px; }
+.case-shot figcaption { margin-top: 10px; }
+@media (max-width: 374px) { .work-card { grid-template-columns: 110px minmax(0, 1fr); gap: 18px; } }
