@@ -1,5 +1,5 @@
 // Site checks run by the CI (no network, no dependency):
-//  - every JSON-LD block of the public pages parses;
+//  - every JSON-LD block of the public pages parses; no top-level app item without rating/offers (Google marks it invalid);
 //  - the FAQPage JSON-LD of the home pages matches the visible FAQ (<details> in <div class="faq">);
 //  - /fr/tarifs/ and /en/pricing/ declare the same prices in their JSON-LD;
 //  - internal links and assets exist, hreflang alternates link back;
@@ -35,6 +35,16 @@ for (const page of PAGES) {
   jsonLd[page] = [];
   for (const [, body] of blocks) {
     try { jsonLd[page].push(JSON.parse(body)); } catch (e) { errors.push(`${page}: JSON-LD does not parse (${e.message})`); }
+  }
+}
+
+// Google's Software App rich result needs offers.price and aggregateRating or review:
+// a top-level app item without them shows as invalid in Search Console. Nest it as "about" of an Article instead.
+for (const page of PAGES) {
+  for (const b of jsonLd[page].flat()) {
+    if (/Application$/.test(b['@type'] ?? '') && (!b.offers || !(b.aggregateRating || b.review))) {
+      errors.push(`${page}: top-level ${b['@type']} JSON-LD without offers and rating: put it under "about" of an Article`);
+    }
   }
 }
 
