@@ -1,0 +1,175 @@
+<!doctype html>
+
+<html lang="en" data-alt="/fr/guides/supprimer-compte-app/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>In-app account deletion: what Apple and Google require · Pomwik</title>
+    <meta name="description" content="If your app lets people create an account, Apple and Google require a way to delete it. What to build so the app is not rejected." />
+    <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://pomwik.com/en/guides/in-app-account-deletion/" />
+    <link rel="alternate" hreflang="fr" href="https://pomwik.com/fr/guides/supprimer-compte-app/" />
+    <link rel="alternate" hreflang="en" href="https://pomwik.com/en/guides/in-app-account-deletion/" />
+    <link rel="alternate" hreflang="x-default" href="https://pomwik.com/en/guides/in-app-account-deletion/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pomwik" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="In-app account deletion: what Apple and Google require" />
+    <meta property="og:description" content="If your app lets people create an account, Apple and Google require a way to delete it. What to build so the app is not rejected." />
+    <meta property="og:url" content="https://pomwik.com/en/guides/in-app-account-deletion/" />
+    <meta property="og:image" content="https://pomwik.com/og-app-rescue.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/accueil.css" />
+    <script src="/lang.js" defer></script>
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "In-app account deletion: what Apple and Google require",
+    "description": "If your app lets people create an account, Apple and Google require a way to delete it. What to build so the app is not rejected.",
+    "inLanguage": "en",
+    "url": "https://pomwik.com/en/guides/in-app-account-deletion/",
+    "image": "https://pomwik.com/og-app-rescue.png",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "author": {
+      "@type": "Organization",
+      "name": "Pomwik",
+      "url": "https://pomwik.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pomwik",
+      "url": "https://pomwik.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://pomwik.com/icon-512.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Pomwik",
+        "item": "https://pomwik.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://pomwik.com/en/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "In-app account deletion"
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav wrap">
+      <a class="brand" href="/" aria-label="Pomwik">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>Pomwik</span>
+      </a>
+      <nav aria-label="Menu">
+        <a class="nav-link" href="/#methode">How it works</a>
+        <a class="nav-link nav-keep" href="/en/pricing/">Pricing</a>
+        <a class="nav-link" href="/#questions">Questions</a>
+        <a class="lang-switch" href="/fr/guides/supprimer-compte-app/?lang=fr" data-lang-switch="" lang="fr" hreflang="fr" aria-label="FR, lire cette page en français">FR</a>
+        <a class="btn btn-small" href="/en/contact/">Free app check</a>
+      </nav>
+    </header>
+    <main id="main" class="prose wrap">
+      <p class="label"><a href="/en/guides/">Guides</a></p>
+      <h1>In-app account deletion: what Apple and Google require</h1>
+      <p class="updated">Updated 7 December 2026</p>
+      <p class="lede">Your app was rejected under guideline 5.1.1(v), or Google Play asks for an account deletion link? Both stores require the same thing: if people can create an account, they must be able to delete it.</p>
+<h2>Who it applies to</h2>
+<p>Any app that lets people create an account. On Google Play, this also applies when the account is created outside the app, for example on a website the app sends people to. An app without accounts is not concerned.</p>
+
+<h2>Apple (guideline 5.1.1(v))</h2>
+<ul>
+  <li>The option must be <strong>easy to find</strong>, usually in the account settings.</li>
+  <li>People must be able to <strong>start the deletion from within the app</strong>. If it finishes on a website, the link must go straight to the right page.</li>
+  <li>You must delete the account <strong>and the personal data linked to it</strong>: only offering to deactivate or suspend the account is not enough.</li>
+  <li>Outside highly regulated industries (banking, health…), no phone call, email or support chat to delete an account.</li>
+  <li>A confirmation step is fine, but a needlessly difficult flow is rejected.</li>
+  <li>If deletion is not immediate, say how long it will take and confirm when it is done.</li>
+  <li>With Sign in with Apple, the user’s tokens must be revoked with Apple’s API.</li>
+  <li>With a subscription, warn that billing continues through Apple and ask people to cancel it first.</li>
+</ul>
+
+<h2>Google Play</h2>
+<ul>
+  <li>An <strong>in-app path</strong> to request deletion of the account and its data, or a link from the app to the web page below.</li>
+  <li>A <strong>web page</strong>, required even if the app already deletes the account: it lets people make the request without reinstalling the app. It must name the app or the developer as shown on the Google Play listing.</li>
+  <li>The link is declared in Play Console, in the data deletion questions of the Data safety form.</li>
+  <li>The linked data must be deleted too, including at your service providers. Some can be kept for security, fraud prevention or legal reasons, as long as you say so, for example in the privacy policy.</li>
+</ul>
+
+<h2>What to build in practice</h2>
+<ul>
+  <li>A “Delete my account” button in the settings, with a confirmation.</li>
+  <li>On the server, a function that deletes the sign-in account and all the linked data. With Supabase or Firebase, deleting the user is not always enough: data stored in other tables or in file storage stays unless something handles it.</li>
+  <li>A public web page to request deletion, for Google Play.</li>
+  <li>A few lines in the privacy policy: how long deletion takes, what data is kept and why.</li>
+</ul>
+<p>For the other Apple rejection reasons, see also <a href="/en/guides/app-store-rejection/">App rejected by Apple: the most common reasons</a>.</p>
+      <h2>Need a hand</h2>
+      <p>Is your app stuck at one of these steps? Describe it in a few lines, we reply within 12 hours.</p>
+      <p><a class="btn arrow" href="/en/contact/">Free app check</a></p>
+      <h2>Other guides</h2>
+      <ul class="guides">
+        <li><a href="/en/guides/publish-lovable-bolt-app/">Publish a Lovable or Bolt app on the App Store and Google Play</a></li>
+        <li><a href="/en/guides/app-store-rejection/">App rejected by Apple: the most common reasons</a></li>
+        <li><a href="/en/guides/google-play-12-testers/">Google Play: 12 testers for 14 days before you can publish</a></li>
+        <li><a href="/en/guides/google-play-target-api-level/">Google Play: update the Android version your app targets</a></li>
+      </ul>
+      <p><a class="link" href="/en/guides/">All guides</a> · <a class="link" href="/#methode">How it works</a></p>
+    </main>
+    <footer class="footer wrap">
+      <div>
+        <a class="brand" href="/" aria-label="Pomwik"><img src="/favicon.svg" alt="" width="26" height="26" /><span>Pomwik</span></a>
+        <p>Mobile apps and app store publishing. Based in Nice, France.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/en/pricing/">Pricing</a></li>
+          <li><a href="/en/contact/">Free app check</a></li>
+          <li><a href="/#questions">Questions</a></li>
+          <li><a href="/en/guides/">Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@pomwik.com">hello@pomwik.com</a></li>
+          <li><a href="/mentions-legales.html">Legal notice</a></li>
+          <li><a href="/cgv/" hreflang="fr">Terms (FR)</a></li>
+          <li><a href="/privacy-en.html">Privacy</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Pomwik</p>
+    </footer>
+    <!-- Cloudflare Web Analytics : mesure d’audience sans cookie -->
+    <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "57482883c161487785a4a5d64ed3a96f"}'></script>
+  </body>
+</html>
