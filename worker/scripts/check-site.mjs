@@ -5,6 +5,7 @@
 //  - internal links and assets exist, hreflang alternates link back;
 //  - unique titles, meta descriptions, canonical and analytics on every public page;
 //  - sitemap.xml lists exactly the indexable public pages; redirect pages are noindex and point to real pages.
+//  - guides: listed in their index and in every "other guides" block, visible date = dateModified, FR/EN same structure.
 // Usage: node scripts/check-site.mjs
 import { readFileSync } from 'node:fs';
 
@@ -156,6 +157,48 @@ for (const file of walk('')) {
   if (!target) continue;
   if (!/<meta name="robots" content="noindex/.test(html)) errors.push(`${file}: redirect page without noindex`);
   if (!exists(target)) errors.push(`${file}: redirects to missing page ${target}`);
+}
+
+// Guides: each guide of /fr/guides/ and /en/guides/ is in PAGES, listed in its language's index (visible list and
+// JSON-LD hasPart) and in the "Other guides" block of every other guide; its visible "updated" date equals the
+// JSON-LD dateModified; it has the same structure as its translation (same number of <h2> and <li> in <main>).
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const isoDate = (s) => {
+  const m = text(s ?? '').toLowerCase().match(/(\d{1,2})(?:er)? ([a-zéû]+) (\d{4})/);
+  const month = m ? MONTHS.indexOf(m[2]) % 12 + 1 : 0;
+  return month ? `${m[3]}-${String(month).padStart(2, '0')}-${m[1].padStart(2, '0')}` : null;
+};
+const mainOf = (page) => read(page).match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+const count = (html, tag) => (html.match(new RegExp(`<${tag}[ >]`, 'g')) ?? []).length;
+for (const lang of ['fr', 'en']) {
+  const guides = readdirSync(new URL(`${lang}/guides/`, root)).filter((n) => statSync(new URL(`${lang}/guides/${n}`, root)).isDirectory());
+  const index = `${lang}/guides/index.html`;
+  const hasPart = (jsonLd[index] ?? []).flat().flatMap((b) => b.hasPart ?? []).map((a) => a.url);
+  for (const slug of guides) {
+    const page = `${lang}/guides/${slug}/index.html`;
+    const href = `/${lang}/guides/${slug}/`;
+    if (!PAGES.includes(page)) { errors.push(`${page}: guide missing from PAGES`); continue; }
+    if (!mainOf(index).includes(`href="${href}"`)) errors.push(`${index}: guide ${href} not listed`);
+    if (!hasPart.includes(`https://pomwik.com${href}`)) errors.push(`${index}: guide ${href} missing from JSON-LD hasPart`);
+    for (const other of guides) {
+      if (other === slug) continue;
+      const block = read(`${lang}/guides/${other}/index.html`).match(/<ul class="guides">[\s\S]*?<\/ul>/)?.[0] ?? '';
+      if (!block.includes(`href="${href}"`)) errors.push(`${lang}/guides/${other}/index.html: "other guides" block misses ${href}`);
+    }
+    const article = jsonLd[page].flat().find((b) => b['@type'] === 'Article');
+    const shown = isoDate(read(page).match(/<p class="updated">([\s\S]*?)<\/p>/)?.[1]);
+    if (!shown) errors.push(`${page}: visible "updated" date missing or unreadable`);
+    else if (article?.dateModified !== shown) errors.push(`${page}: visible date ${shown} differs from JSON-LD dateModified ${article?.dateModified}`);
+    if (lang !== 'fr') continue;
+    const alt = read(page).match(/<link rel="alternate" hreflang="en" href="https:\/\/pomwik\.com\/([^"]+)"/)?.[1];
+    const en = alt && alt + 'index.html';
+    if (!en || !PAGES.includes(en)) { errors.push(`${page}: no English translation in PAGES`); continue; }
+    for (const tag of ['h2', 'li']) {
+      const [a, b] = [count(mainOf(page), tag), count(mainOf(en), tag)];
+      if (a !== b) errors.push(`${page} and ${en}: ${a} vs ${b} <${tag}> in <main> (translations should match)`);
+    }
+  }
 }
 
 const prices = (page) => JSON.stringify([...read(page).matchAll(/"price": *"([0-9.]+)"/g)].map((m) => m[1]));
