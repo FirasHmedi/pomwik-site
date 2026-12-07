@@ -1,0 +1,166 @@
+<!doctype html>
+
+<html lang="fr" data-alt="/en/guides/google-play-target-api-level/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google Play : mettre à jour la version d’Android visée par votre app · Pomwik</title>
+    <meta name="description" content="Depuis le 31 août 2026, Google Play refuse les nouvelles apps et les mises à jour qui ne visent pas Android 16. Ce que ça change et quoi faire." />
+    <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://pomwik.com/fr/guides/google-play-version-android-cible/" />
+    <link rel="alternate" hreflang="fr" href="https://pomwik.com/fr/guides/google-play-version-android-cible/" />
+    <link rel="alternate" hreflang="en" href="https://pomwik.com/en/guides/google-play-target-api-level/" />
+    <link rel="alternate" hreflang="x-default" href="https://pomwik.com/en/guides/google-play-target-api-level/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pomwik" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Google Play : mettre à jour la version d’Android visée par votre app" />
+    <meta property="og:description" content="Depuis le 31 août 2026, Google Play refuse les nouvelles apps et les mises à jour qui ne visent pas Android 16. Ce que ça change et quoi faire." />
+    <meta property="og:url" content="https://pomwik.com/fr/guides/google-play-version-android-cible/" />
+    <meta property="og:image" content="https://pomwik.com/og-app-rescue.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/accueil.css" />
+    <script src="/lang.js" defer></script>
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Google Play : mettre à jour la version d’Android visée par votre app",
+    "description": "Depuis le 31 août 2026, Google Play refuse les nouvelles apps et les mises à jour qui ne visent pas Android 16. Ce que ça change et quoi faire.",
+    "inLanguage": "fr",
+    "url": "https://pomwik.com/fr/guides/google-play-version-android-cible/",
+    "image": "https://pomwik.com/og-app-rescue.png",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "author": {
+      "@type": "Organization",
+      "name": "Pomwik",
+      "url": "https://pomwik.com/fr/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pomwik",
+      "url": "https://pomwik.com/fr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://pomwik.com/icon-512.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Pomwik",
+        "item": "https://pomwik.com/fr/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://pomwik.com/fr/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Version d’Android visée"
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="nav wrap">
+      <a class="brand" href="/fr/" aria-label="Pomwik">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>Pomwik</span>
+      </a>
+      <nav aria-label="Menu">
+        <a class="nav-link" href="/fr/#methode">Méthode</a>
+        <a class="nav-link nav-keep" href="/fr/tarifs/">Tarifs</a>
+        <a class="nav-link" href="/fr/#questions">Questions</a>
+        <a class="lang-switch" href="/en/guides/google-play-target-api-level/?lang=en" data-lang-switch="" lang="en" hreflang="en" aria-label="EN, read this page in English">EN</a>
+        <a class="btn btn-small" href="/fr/contact/">Pré-diagnostic<span class="wide">&nbsp;gratuit</span></a>
+      </nav>
+    </header>
+    <main id="main" class="prose wrap">
+      <p class="label"><a href="/fr/guides/">Guides</a></p>
+      <h1>Google Play&nbsp;: mettre à jour la version d’Android visée par votre app</h1>
+      <p class="updated">Mis à jour le 7 décembre 2026</p>
+      <p class="lede">Google Play refuse votre mise à jour en demandant de viser une version plus récente d’Android&nbsp;? C’est la règle annuelle du niveau d’API cible («&nbsp;target API level&nbsp;»), pas un problème de votre compte.</p>
+<h2>La règle depuis le 31 août 2026</h2>
+<ul>
+  <li><strong>Nouvelles apps et mises à jour</strong>&nbsp;: elles doivent viser au moins <strong>Android 16 (niveau d’API 36)</strong>. Exceptions&nbsp;: Android 15 pour les montres Wear OS et Android Automotive, Android 14 pour Android TV et Android XR.</li>
+  <li><strong>Apps déjà publiées</strong>&nbsp;: elles doivent viser au moins <strong>Android 15 (niveau d’API 35)</strong> pour rester proposées aux nouveaux utilisateurs dont le téléphone a une version d’Android plus récente.</li>
+  <li>La prolongation que Google permettait de demander courait jusqu’au 1<sup>er</sup> novembre 2026&nbsp;: elle est passée.</li>
+</ul>
+<p>Google relève ce minimum chaque année&nbsp;: au 31 août en 2024, 2025 et 2026. Une app qui n’est pas mise à jour pendant un an ou deux finit donc bloquée.</p>
+
+<h2>Pourquoi ce n’est pas qu’un chiffre à changer</h2>
+<ul>
+  <li>Viser une nouvelle version d’Android active ses nouveaux comportements. Depuis Android 15, l’app s’affiche bord à bord, sous la barre d’état&nbsp;: des boutons peuvent se retrouver cachés. Avec Android 16, on ne peut plus l’éviter, et sur tablette et grand écran, l’app ne peut plus imposer le mode portrait.</li>
+  <li>Avec React Native, Expo ou Flutter, il faut souvent passer à une version récente du framework et de ses bibliothèques, ce qui peut casser d’autres choses.</li>
+  <li>Il faut ensuite retester toute l’app sur la nouvelle version d’Android avant d’envoyer la mise à jour.</li>
+</ul>
+
+<h2>Ce qu’il faut pour publier la mise à jour</h2>
+<ul>
+  <li>Le <strong>code source</strong> de l’app et un accès au compte Google Play Console.</li>
+  <li>La <strong>clé d’importation</strong> qui signe les mises à jour. Si elle est perdue et que l’app utilise la signature d’apps Google Play, on peut demander sa réinitialisation dans la Play Console.</li>
+  <li>Un formulaire «&nbsp;Sécurité des données&nbsp;» à jour si de nouvelles bibliothèques collectent des données.</li>
+</ul>
+<p>Pour un premier envoi en production, voir aussi <a href="/fr/guides/google-play-12-testeurs/">Google Play&nbsp;: 12 testeurs pendant 14 jours avant de publier</a>.</p>
+      <h2>Besoin d’aide</h2>
+      <p>Votre app est bloquée à l’une de ces étapes&nbsp;? Décrivez-la en quelques lignes, on vous répond sous 12 heures.</p>
+      <p><a class="btn arrow" href="/fr/contact/">Pré-diagnostic gratuit</a></p>
+      <h2>Autres guides</h2>
+      <ul class="guides">
+        <li><a href="/fr/guides/publier-app-lovable-bolt/">Publier une app Lovable ou Bolt sur l’App Store et Google Play</a></li>
+        <li><a href="/fr/guides/app-refusee-apple/">App refusée par Apple&nbsp;: les motifs les plus fréquents</a></li>
+        <li><a href="/fr/guides/google-play-12-testeurs/">Google Play&nbsp;: 12 testeurs pendant 14 jours avant de publier</a></li>
+        <li><a href="/fr/guides/supprimer-compte-app/">Suppression du compte dans l’app&nbsp;: ce qu’exigent Apple et Google</a></li>
+      </ul>
+      <p><a class="link" href="/fr/guides/">Tous les guides</a> · <a class="link" href="/fr/#methode">Comment ça marche</a></p>
+    </main>
+    <footer class="footer wrap">
+      <div>
+        <a class="brand" href="/fr/" aria-label="Pomwik"><img src="/favicon.svg" alt="" width="26" height="26" /><span>Pomwik</span></a>
+        <p>Apps mobiles et publication sur les stores. Basé à Nice, France.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/fr/tarifs/">Tarifs</a></li>
+          <li><a href="/fr/contact/">Pré-diagnostic gratuit</a></li>
+          <li><a href="/fr/#questions">Questions</a></li>
+          <li><a href="/fr/guides/">Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@pomwik.com">hello@pomwik.com</a></li>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/cgv/">CGV</a></li>
+          <li><a href="/privacy.html">Confidentialité</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Pomwik</p>
+    </footer>
+    <!-- Cloudflare Web Analytics : mesure d’audience sans cookie -->
+    <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "57482883c161487785a4a5d64ed3a96f"}'></script>
+  </body>
+</html>
