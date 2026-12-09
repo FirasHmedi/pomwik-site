@@ -4,7 +4,8 @@
 //  - /fr/tarifs/ and /en/pricing/ declare the same prices in their JSON-LD;
 //  - internal links and assets exist, hreflang alternates link back;
 //  - unique titles, meta descriptions, canonical and analytics on every public page;
-//  - sitemap.xml lists exactly the indexable public pages; redirect pages are noindex and point to real pages.
+//  - sitemap.xml lists exactly the indexable public pages, with a lastmod not older than the page's dates;
+//    redirect pages are noindex and point to real pages.
 //  - guides: listed in their index and in every "other guides" block, visible date = dateModified, FR/EN same structure.
 // Usage: node scripts/check-site.mjs
 import { readFileSync } from 'node:fs';
@@ -198,6 +199,22 @@ for (const lang of ['fr', 'en']) {
       const [a, b] = [count(mainOf(page), tag), count(mainOf(en), tag)];
       if (a !== b) errors.push(`${page} and ${en}: ${a} vs ${b} <${tag}> in <main> (translations should match)`);
     }
+  }
+}
+
+// Sitemap lastmod: not older than the page's own dates (JSON-LD dateModified, visible "last updated" date),
+// so Google re-crawls a page as soon as it changes.
+const lastmods = Object.fromEntries([...sitemap.matchAll(/<loc>https:\/\/pomwik\.com\/([^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const datesModified = (node) => (Array.isArray(node) ? node.flatMap(datesModified)
+  : node && typeof node === 'object' ? [node.dateModified, ...Object.values(node).flatMap(datesModified)].filter((d) => typeof d === 'string') : []);
+for (const path of listed) {
+  const file = path === '' || path.endsWith('/') ? path + 'index.html' : path;
+  if (!PAGES.includes(file)) continue;
+  const lastmod = lastmods[path];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod ?? '')) { errors.push(`sitemap.xml: ${path || '/'} has no lastmod`); continue; }
+  const visible = text(read(file).replace(/<script[\s\S]*?<\/script>/g, '')).match(/(?:last updated|mise à jour)\s*:?\s*(\d{1,2}(?:er)? [a-zéû]+ \d{4})/i)?.[1];
+  for (const date of [...datesModified(jsonLd[file]), isoDate(visible)].filter(Boolean)) {
+    if (date.slice(0, 10) > lastmod) errors.push(`sitemap.xml: ${path || '/'} lastmod ${lastmod} is older than the page date ${date.slice(0, 10)}`);
   }
 }
 
