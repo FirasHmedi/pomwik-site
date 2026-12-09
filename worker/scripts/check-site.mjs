@@ -14,10 +14,10 @@ const root = new URL('../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const PAGES = [
   'index.html', 'en/pricing/index.html', 'en/contact/index.html',
-  'en/guides/index.html', 'en/guides/publish-lovable-bolt-app/index.html', 'en/guides/app-store-rejection/index.html', 'en/guides/google-play-12-testers/index.html', 'en/guides/in-app-account-deletion/index.html', 'en/guides/google-play-target-api-level/index.html',
+  'en/guides/index.html', 'en/guides/publish-lovable-bolt-app/index.html', 'en/guides/app-store-rejection/index.html', 'en/guides/google-play-12-testers/index.html', 'en/guides/in-app-account-deletion/index.html', 'en/guides/google-play-target-api-level/index.html', 'en/guides/google-play-data-safety/index.html',
   'work/airbox/index.html', 'privacy/airbox/index.html',
   'fr/index.html', 'fr/tarifs/index.html', 'fr/contact/index.html',
-  'fr/guides/index.html', 'fr/guides/publier-app-lovable-bolt/index.html', 'fr/guides/app-refusee-apple/index.html', 'fr/guides/google-play-12-testeurs/index.html', 'fr/guides/supprimer-compte-app/index.html', 'fr/guides/google-play-version-android-cible/index.html',
+  'fr/guides/index.html', 'fr/guides/publier-app-lovable-bolt/index.html', 'fr/guides/app-refusee-apple/index.html', 'fr/guides/google-play-12-testeurs/index.html', 'fr/guides/supprimer-compte-app/index.html', 'fr/guides/google-play-version-android-cible/index.html', 'fr/guides/google-play-securite-des-donnees/index.html',
   'fr/realisations/airbox/index.html', 'fr/confidentialite/airbox/index.html',
   'mentions-legales.html', 'privacy.html', 'privacy-en.html', '404.html', 'cgv/index.html',
 ];
