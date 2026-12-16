@@ -336,7 +336,15 @@ describe('POST /contact: optional app details', () => {
     await call(env, '/contact', { body: { ...MESSAGE, outil: 'lovable', lien: 'https://github.com/acme/app', blocage: 'refus' } });
 
     const [mail] = mails(env);
-    expect(mail.text).toContain("Outil : Lovable\r\nLien : https://github.com/acme/app\r\nBlocage : refus d'un store\r\n");
+    expect(mail.text).toContain("Outil : Lovable\r\nLien : https://github.com/acme/app\r\nBesoin : refus d'un store\r\n");
+  });
+
+  it('accepts the service options (consulting, new project, audit)', async () => {
+    const env = makeEnv();
+    await call(env, '/contact', { body: { ...MESSAGE, blocage: 'conseil' } });
+
+    const [mail] = mails(env);
+    expect(mail.text).toContain('Besoin : conseil, transformation numérique, IA\r\n');
   });
 
   it('shows dashes when the details are left empty', async () => {
@@ -344,7 +352,7 @@ describe('POST /contact: optional app details', () => {
     await call(env, '/contact', { body: { ...MESSAGE, outil: '', lien: '', blocage: '' } });
 
     const [mail] = mails(env);
-    expect(mail.text).toContain('Outil : -\r\nLien : -\r\nBlocage : -\r\n');
+    expect(mail.text).toContain('Outil : -\r\nLien : -\r\nBesoin : -\r\n');
   });
 
   it('drops values outside the lists, and cannot add a header through the link', async () => {
@@ -357,7 +365,7 @@ describe('POST /contact: optional app details', () => {
     const [mail] = mails(env);
     expect(mail.headers.bcc).toBeUndefined();
     expect(mail.text).toContain('Outil : -\r\n');
-    expect(mail.text).toContain('Blocage : -\r\n');
+    expect(mail.text).toContain('Besoin : -\r\n');
     const lien = mail.text.match(/^Lien : (.*)$/m)[1].replace(/\r$/, '');
     expect(lien).toHaveLength(300);
   });
