@@ -399,44 +399,34 @@ strong { font-weight: 600; }
 /* Pages bilingues (lang.js) : seule la langue affichée est visible. */
 html[data-show="fr"] [data-lang="en"], html[data-show="en"] [data-lang="fr"] { display: none !important; }
 
-/* ---------- Illustration du haut de page : téléphone et notifications ---------- */
-.phone-wrap { margin: 0; justify-self: center; width: min(340px, 100%); }
-.phone {
-  position: relative; aspect-ratio: 9 / 16.5; border-radius: 44px; padding: 12px;
-  background: #15171B; box-shadow: 0 0 0 1px #2C3036 inset, 0 40px 80px -40px rgba(21, 23, 27, .55);
-}
-.phone::before { content: ""; position: absolute; top: 22px; left: 50%; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #000; z-index: 1; }
-.screen {
-  height: 100%; border-radius: 33px; overflow: hidden; padding: 78px 12px 16px;
-  background: linear-gradient(180deg, #2A4A3C 0%, #1C3329 45%, #16241E 100%);
-  display: flex; flex-direction: column; gap: 8px;
-}
-.date { position: absolute; top: 66px; left: 0; right: 0; text-align: center; font-size: .82rem; font-weight: 500; color: rgba(255, 255, 255, .8); }
-.clock { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font-family: var(--sans); font-weight: 500; font-size: 3.4rem; letter-spacing: -0.02em; color: rgba(255, 255, 255, .92); line-height: 1; }
-.screen .notif:first-of-type { margin-top: auto; }
-.notif {
-  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;
-  padding: 11px 12px; border-radius: 18px; background: rgba(246, 243, 238, .9); color: #15171B;
-  font-size: .78rem; line-height: 1.35;
-}
-.ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; font-family: var(--mono); font-weight: 500; font-size: .8rem; color: #fff; overflow: hidden; }
-.ic img { display: block; }
-.ic-a { background: #3B5BDB; }
-.ic-g { background: #2F7D4F; }
-.n-app { display: flex; justify-content: space-between; gap: 8px; color: #5C6068; font-size: .7rem; }
-.n-app span:first-child { text-transform: uppercase; letter-spacing: .04em; }
-.n-title { font-weight: 600; }
-.n-body { color: #3A3D43; }
-.phone-wrap figcaption { text-align: center; margin-top: 18px; }
+/* ---------- Illustration du haut de page : un site et une app, d'un même projet ---------- */
+.visual { margin: 0; justify-self: center; width: min(480px, 100%); }
+.desk { position: relative; padding: 0 0 56px; }
+.browser { width: 70%; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 40px 80px -48px rgba(21, 23, 27, .45); overflow: hidden; }
+.b-bar { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--sunk); }
+.b-dots { width: 34px; height: 8px; background: radial-gradient(circle, var(--line-strong) 3.5px, transparent 4px) 0 0 / 12px 8px repeat-x; }
+.b-url { flex: 1; padding: 3px 10px; border-radius: 6px; background: var(--surface); font-family: var(--mono); font-size: .7rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-body { padding: 22px 22px 26px; }
+.b-label { margin: 0 0 6px; font-family: var(--mono); font-weight: 500; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.b-title { margin: 0 0 16px; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; line-height: 1.2; max-width: 16ch; }
+.b-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); font-size: .8rem; }
+.b-steps li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.b-steps li:last-child { border-bottom: 0; }
+.b-steps .st { font-family: var(--mono); font-size: .68rem; color: var(--muted); white-space: nowrap; }
+.b-steps .done .st { color: var(--accent); }
+.b-steps .done .st::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+.mini-phone { position: absolute; right: 0; bottom: 0; width: 28%; aspect-ratio: 9 / 18; padding: 6px; border-radius: 24px; background: #15171B; box-shadow: 0 30px 60px -30px rgba(21, 23, 27, .6); }
+.mp-screen { height: 100%; border-radius: 19px; padding: 26px 10px 12px; background: #F6F3EE; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+.mp-head { margin: 0 0 2px; font-family: var(--serif); font-weight: 600; font-size: .9rem; color: #15171B; }
+.mp-line { display: block; height: 6px; border-radius: 3px; background: #DCD5C9; }
+.mp-line.short { width: 60%; }
+.mp-card { display: block; height: 34px; border-radius: 8px; border: 1px solid #DCD5C9; background: #FFFFFF; }
+.mp-btn { margin-top: auto; padding: 6px 0; border-radius: 8px; background: #1C6A4E; color: #FFFFFF; font-size: .62rem; font-weight: 600; text-align: center; }
+.visual figcaption { text-align: center; margin-top: 18px; }
 @media (max-width: 960px) {
-  .phone-wrap { width: min(320px, 100%); }
+  .visual { width: min(420px, 100%); }
 }
 @media (max-width: 680px) {
-  .phone-wrap { width: min(280px, 88%); }
-  .phone { border-radius: 40px; padding: 10px; aspect-ratio: 9 / 14.5; }
-  .screen { border-radius: 31px; padding: 70px 10px 12px; }
-  .date { top: 58px; }
-  .clock { top: 76px; font-size: 3rem; }
   .btn-small .wide { display: none; }
 }
 .figure .per { font-family: var(--sans); font-size: .95rem; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 8px; }
@@ -485,8 +475,6 @@ html[data-show="fr"] [data-lang="en"], html[data-show="en"] [data-lang="fr"] { d
 .sous-tableau a { color: var(--ink); }
 .sous-tableau .tarifs-date { margin-top: 10px; font-size: .85rem; }
 
-/* Heure de la notification (illustration) : jamais coupée */
-.n-app span:last-child { white-space: nowrap; }
 
 /* Guides : liste à filets */
 .prose .guides { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid var(--line-strong); }
@@ -505,3 +493,14 @@ html[data-show="fr"] [data-lang="en"], html[data-show="en"] [data-lang="fr"] { d
 .case-shot { max-width: 220px; margin: 32px 0 8px; }
 .case-shot figcaption { margin-top: 10px; }
 @media (max-width: 374px) { .work-card { grid-template-columns: 110px minmax(0, 1fr); gap: 18px; } }
+@media (max-width: 680px) {
+  .browser { width: 71%; }
+  .b-body { padding: 16px 14px 18px; }
+  .b-title { font-size: 1.05rem; }
+  .b-steps { font-size: .74rem; }
+  .b-steps .st { font-size: .62rem; }
+  .mini-phone { width: 27%; border-radius: 18px; padding: 4px; }
+  .mp-screen { border-radius: 14px; padding: 18px 6px 8px; }
+  .mp-head { font-size: .78rem; }
+  .mp-card { height: 26px; }
+}

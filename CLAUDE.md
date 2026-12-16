@@ -22,7 +22,7 @@ Site statique servi par GitHub Pages (racine du dépôt) et Worker Cloudflare `p
 - FAQ de l'accueil : données structurées `FAQPage` dans `<head>` de `index.html` et `fr/index.html`, à garder identiques à la FAQ visible (`npm run check:site` dans `worker/`, lancé par le CI, échoue sinon).
 - Pas de comparaison non prouvée avec la concurrence (« les prix les plus bas… »).
 - Ne jamais écrire « acceptation garantie » : écrire « solde payé à l'acceptation ».
-- Pas de logo client, de chiffre ni de témoignage inventés. L'illustration du téléphone sur l'accueil est marquée « Illustration ».
+- Pas de logo client, de chiffre ni de témoignage inventés. L'illustration de l'accueil (un site et une app d'un même projet, 16/12/2026) est marquée « Illustration ».
 - Textes en français, courts et simples, pour des clients non techniques, sans tournures « IA ». Lisible à 360 px de large.
 - Ne présenter comme disponible que ce qui est prouvé.
 - Mentions légales : page française unique avec traduction dans la page, sans lien `hreflang` (un `?lang=en` vers la même adresse faisait doublon).
