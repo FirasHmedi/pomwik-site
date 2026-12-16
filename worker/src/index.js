@@ -222,7 +222,16 @@ const CONTACT_PER_IP_HOUR = 5;
 const CONTACT_PER_DAY = 100;
 // Optional choices on the contact page: value sent by the form -> label in the owner notice. Anything else is dropped.
 const OUTILS = { lovable: 'Lovable', bolt: 'Bolt', rork: 'Rork', flutterflow: 'FlutterFlow', agence: 'agence ou freelance', autre: 'autre' };
-const BLOCAGES = { refus: "refus d'un store", bug: 'bug', abandon: 'projet abandonné', autre: 'autre' };
+const BLOCAGES = {
+  conseil: 'conseil, transformation numérique, IA',
+  creation: 'nouvelle app ou nouveau site',
+  audit: 'audit',
+  publication: 'publication sur les stores',
+  refus: "refus d'un store",
+  bug: 'correction de bugs',
+  abandon: 'projet abandonné',
+  autre: 'autre',
+};
 const pick = (list, v) => (typeof v === 'string' && Object.hasOwn(list, v) ? v : '');
 
 async function sha256(text) {
@@ -251,7 +260,7 @@ async function sendContactNotice(env, c) {
   const subject = c.audit ? `Demande d'audit : ${c.agence} (${c.email})` : `Nouveau message de ${c.nom} (${c.email})${c.page ? ` depuis ${c.page}` : ''}`;
   const origin = [`Page : ${c.page || '-'}`, `Langue : ${c.lang === 'en' ? 'anglais' : 'français'}`];
   // Optional app details from the contact page (fixed lists, plus a link).
-  const app = [`Outil : ${OUTILS[c.outil] || '-'}`, `Lien : ${c.lien || '-'}`, `Blocage : ${BLOCAGES[c.blocage] || '-'}`];
+  const app = [`Outil : ${OUTILS[c.outil] || '-'}`, `Lien : ${c.lien || '-'}`, `Besoin : ${BLOCAGES[c.blocage] || '-'}`];
   const lines = c.audit
     ? ["Nouvelle demande d'audit depuis pomwik.com", '', `Nom : ${c.nom}`, `Agence : ${c.agence}`, `E-mail : ${c.email}`, `Site de l'agence : ${c.siteAgence || '-'}`, `Sites maintenus : ${c.nbSites}`, ...origin, `Date : ${c.created_at}`, '', 'Plateformes et remarques :', c.message || '-']
     : ['Nouveau message depuis le formulaire de contact de pomwik.com', '', `Nom : ${c.nom}`, `E-mail : ${c.email}`, ...app, ...origin, `Date : ${c.created_at}`, '', 'Message :', c.message];
