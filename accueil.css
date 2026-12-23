@@ -284,6 +284,7 @@ strong { font-weight: 600; }
 .about { margin-top: 32px; padding: 20px 0 0; border-top: 1px solid var(--line-strong); }
 .about p { color: var(--muted); }
 .about p + p { margin-top: 10px; }
+.about .portrait { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; border: 1px solid var(--line); }
 .about .sign { color: var(--ink); font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
 .next { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: n; }
 .next li { counter-increment: n; display: grid; grid-template-columns: 40px 1fr; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .96rem; }
